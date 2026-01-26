@@ -1,0 +1,65 @@
+.imagen-redonda {
+    width: 100px;
+    /* Define un ancho y alto igual para asegurar un círculo perfecto */
+    height: 100px;
+    /* Deben ser iguales */
+    border-radius: 50%;
+    /* ¡Este es el truco! Hace que los bordes sean curvos */
+    object-fit: cover;
+    /* Opcional: Asegura que la imagen cubra todo el círculo sin distorsionarse */
+}
+
+
+body {
+    font-family: "Open Sans", sans-serif;
+    font-size: 16px;
+    line-height: 20px;
+}
+
+header {
+    background-color: #dc6c0a;
+    padding: 16px 0;
+}
+
+header h1 {
+    color: white;
+    font-weight: 100;
+    font-size: 40px;
+    font-style: italic;
+    display: inline-block;
+    margin-left: 10px;
+}
+
+nav ul li a.activo {
+    background-color: #e69528;
+}
+
+footer {
+    background-color: #dc6c0a;
+    clear: both;
+    color: white;
+    text-align: center;
+    padding: 5px 0;
+    margin-top: 20px;
+}
+
+.holder {
+    max-width: 960px;
+    margin: 0 auto;
+    /* background-color: red; */
+}
+
+.homeimg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+
+h2 {
+    color: #3d1ad8;
+    font-weight: 400;
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
