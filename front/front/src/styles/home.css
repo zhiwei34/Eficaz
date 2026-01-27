@@ -1,0 +1,54 @@
+.homeimg {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 300px;
+}
+
+.bienvenidos {
+    width: 75%;
+    padding-right: 10px;
+    box-sizing: border-box;
+    /*     background-color: yellow; */
+}
+
+.bienvenidos p {
+    font-size: 20px;
+}
+
+.testimonios {
+    /*     display: inline-flex;
+    flex-direction: column;
+    justify-content: space-evenly; */
+    width: 25%;
+    /*     background-color: lightblue; */
+}
+
+.columnas {
+    display: flex;
+    justify-content: space-between;
+}
+
+.testimonio {
+    background-color: #ccc;
+    padding: 16px;
+    /* border-bottom: #3d1ad8 4px solid; */
+}
+
+.testimonio .cita {
+    font-weight: bold;
+    font-style: italic;
+    font-size: 22px;
+    /* background-color: yellow; */
+    display: block;
+}
+
+.testimonio .autor {
+    text-align: center;
+    font-size: 10px;
+    /* background-color: lightcoral; */
+    display: block;
+    /* margin: 12px 0; */
+    height: 20px;
+    padding-top: 5px;
+}
