@@ -12,7 +12,7 @@ export default function Contacto() {
         <main className="holder contacto">
             <div className="columna">
                 <h2>Complete el siguiente formulario</h2>
-                <ContactForm />
+                <ContactForm postUrl={`${process.env.API_BASE_URL}/api/contacto`}/>
             </div>
 
             <div className="columna datos">
@@ -20,7 +20,7 @@ export default function Contacto() {
             <p>También puede contactarse con nosotros usando los siguientes medios</p>
             <ul>
                 <li>Teléfono: 4324-2388</li>
-                <li>Email: contacto@transportesx.com.ar</li>
+                <li>Email: contacto@eficaz.com.ar</li>
                 <li>Facebook:</li>
                 <li>Twitter:</li>
                 <li>Instagram:</li>

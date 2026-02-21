@@ -5,3 +5,4 @@ front/node_modules/
 .next/
 out/
 build/
+package-lock.json

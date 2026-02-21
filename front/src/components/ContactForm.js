@@ -1,26 +1,74 @@
-export default function ContactForm() {
+'use client'
+
+import { useState } from 'react'
+
+export default function ContactForm({postUrl}) {
+    const initialForm = {
+        nombre: '',
+        email: '',
+        telefono: '',
+        mensaje: ''
+    }  
+
+    const [sending, setSending] = useState(false);
+    const [msg, setMsg] = useState('');
+    const [formData, setFormData] = useState(initialForm);
+
+    const handleChange = e => {
+        const { name, value } = e.target;
+        setFormData(oldData => ({
+            ...oldData,
+            [name]: value
+        }));
+    }
+
+    const handlSubmit = async e => {
+        e.preventDefault();
+        setMsg('');
+        setSending(true);
+
+        const rawResponse = await fetch(postUrl, {
+            method: 'POST',
+            headers: {
+                'Accept': 'application/json',
+                'Content-Type': 'application/json'
+            },
+            body: JSON.stringify(formData)
+        });
+
+        const response = await rawResponse.json();
+        console.log(response);
+        setMsg(response.message);
+        setSending(false);
+        if (response.error === false) {
+            setFormData(initialForm);
+        }
+    }
+
     return (
 
         <>
-            <form action="/contacto" method="POST" className="formulario">
+            <form action="/contacto" method="POST" onSubmit ={handlSubmit} className="formulario">
                 <p>
                     <label>Nombre</label>
-                    <input type="text" name="nombre" />
+                    <input type="text" name="nombre" value={formData.nombre} onChange={handleChange} />
                 </p>
                 <p>
                     <label>Correo</label>
-                    <input type="email" name="email" />
+                    <input type="email" name="email" value={formData.email} onChange={handleChange} />
                 </p>
                 <p>
                     <label>Teléfono</label>
-                    <input type="tel" name="telefono" />
+                    <input type="tel" name="telefono" value={formData.telefono} onChange={handleChange}/>
                 </p>
                 <p>
                     <label>Comentario</label>
-                    <textarea name="comentario"></textarea>
+                    <textarea name="mensaje" value={formData.mensaje} onChange={handleChange} ></textarea>
                 </p>
                 <p className="centrar"><input type="submit" value="Enviar" /></p>
             </form>
+            {sending ? <p>Enviando...</p> : null}
+            {msg ? <p>{msg}</p> : null}
         </>
     );
 }
